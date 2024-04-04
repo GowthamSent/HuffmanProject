@@ -5,6 +5,9 @@ class PriorityQueueItem:
         self.value = value
         self.priority = priority
 
+    def __str__(self):
+        return self.value+"-"+str(self.priority)
+
 class PriorityQueue:
     def __init__(self) -> None:
         self.heap:list[PriorityQueueItem] = list([None])# create a blank first item so that we can start list at 1
@@ -100,3 +103,8 @@ class PriorityQueue:
 
     def _swap_nodes(self, index1, index2):
         self.heap[index1], self.heap[index2] = self.heap[index2], self.heap[index1]
+
+    def print_pq(self)->None:
+        for p in self.heap:
+            print(p)
+

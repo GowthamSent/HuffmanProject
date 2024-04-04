@@ -1,0 +1,25 @@
+
+from typing import Dict, Tuple
+from huffman_node import HuffmanNode
+from pri_queue import PriorityQueue
+from huffman import HuffmanCoding
+
+
+def create_dict(input_string):
+    letter_freq=dict()
+    for character in input_string:
+        if character not in letter_freq.keys():
+            letter_freq[character]=1
+        else:
+            letter_freq[character]+=1
+    return letter_freq
+
+# print(create_dict("giraffe")) #110111000111010010
+# print("")
+
+pq=HuffmanCoding._generate_priority_queue("giraffe")
+pq_tree=HuffmanCoding._generate_huffman_tree(pq)
+print(HuffmanCoding._get_char_codes(pq_tree))
+# print(HuffmanCoding.encode("giraffe"))
+print(HuffmanCoding.decode(pq_tree, "110111000111010010"))
+
