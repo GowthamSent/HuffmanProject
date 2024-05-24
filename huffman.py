@@ -65,6 +65,7 @@ class HuffmanCoding:
             encoding=encoding[cut_index:]
         
         print(f"{encode_original}- {answer_string}")
+        print()
         return answer_string            
 
 
