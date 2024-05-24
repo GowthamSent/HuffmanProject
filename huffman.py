@@ -87,9 +87,9 @@ class HuffmanCoding:
             p_queue.enqueue(letter_freq[letter], HuffmanNode(letter, letter_freq[letter])) #here- the value for every Huffman node is the letter!
         return p_queue
 
-    def _get_letter_freq(input):
+    def _get_letter_freq(input_string):
         l_f=dict()
-        for character in input:
+        for character in input_string:
             if character not in l_f.keys():
                 l_f[character]=1
             else:
