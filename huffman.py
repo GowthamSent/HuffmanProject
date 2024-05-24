@@ -23,6 +23,7 @@ class HuffmanCoding:
         
         print("encoding: ")
         print(f"to be encoded- {string}")
+        print("secret code: "+answer_code)
         # print(HuffmanCoding._get_letter_freq(string))
         print()
         return(answer_node, answer_code)
