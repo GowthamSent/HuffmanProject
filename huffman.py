@@ -13,6 +13,7 @@ class HuffmanCoding:
     # object state. 
     @staticmethod
     def encode(string)->Tuple[HuffmanNode, str]:
+        string=HuffmanCoding._format_string(string)
         answer_node=HuffmanCoding._generate_huffman_tree(HuffmanCoding._generate_priority_queue(string))
         codes=HuffmanCoding._get_char_codes(answer_node)
         answer_code=""
@@ -113,6 +114,11 @@ class HuffmanCoding:
         
         return pqueue.peek()
 
+
+    @staticmethod
+    def _format_string(string)->str:
+        return string.replace("\n", " ")
+
     # Traverses the Huffman tree to find the binary codes for each character and returns
     # a dictionary of codes for each character
     # Tip: Don't forget to convert your 0s and 1s to strings to concatenate them!
@@ -136,4 +142,6 @@ class HuffmanCoding:
                 
 
         return codes_dictionary
+    
+    
 

@@ -4,7 +4,8 @@ from huffman_node import HuffmanNode
 from pri_queue import PriorityQueue
 from huffman import HuffmanCoding
 
-
+def format_string(string):
+    return string.replace("\n", " ")
 def create_dict(input_string):
     letter_freq=dict()
     for character in input_string:
@@ -32,3 +33,13 @@ print()
 #     if n==1:
 #         n==0
 #     print(n)
+
+original_string = "Hello,\nworld!\nHow are you?"
+# print(original_string)
+# print(format_string(original_string))
+
+def _print_modify_string(string):
+    string=format_string(string)
+    print(string)
+
+_print_modify_string(original_string)
