@@ -6,7 +6,7 @@ class PriorityQueueItem:
         self.priority = priority
 
     def __str__(self):
-        return self.value+"-"+str(self.priority)
+        return self.value.__str__()+"-"+str(self.priority)
 
 class PriorityQueue:
     def __init__(self) -> None:

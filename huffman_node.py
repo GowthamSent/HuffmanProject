@@ -9,3 +9,7 @@ class HuffmanNode:
         self.weight = weight
         self.left = left
         self.right = right
+
+    
+    def __str__(self):
+        return str(self.value)

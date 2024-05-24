@@ -18,8 +18,10 @@ def create_dict(input_string):
 # print("")
 
 pq=HuffmanCoding._generate_priority_queue("giraffe")
+for pq_item in pq.heap[1:]:
+    print(pq_item)
 pq_tree=HuffmanCoding._generate_huffman_tree(pq)
 print(HuffmanCoding._get_char_codes(pq_tree))
-# print(HuffmanCoding.encode("giraffe"))
+print(HuffmanCoding.encode("giraffe"))
 print(HuffmanCoding.decode(pq_tree, "110111000111010010"))
 

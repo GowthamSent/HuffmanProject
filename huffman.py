@@ -78,9 +78,9 @@ class HuffmanCoding:
                 letter_freq[character]+=1
         letter_freq = dict(sorted(letter_freq.items(), key=lambda x:x[1])) #searched this up online
         for letter in letter_freq.keys():
-            p_queue.enqueue(letter_freq[letter], HuffmanNode(letter, letter_freq[letter]))
+            p_queue.enqueue(letter_freq[letter], HuffmanNode(letter, letter_freq[letter])) #here- the value for every Huffman node is the letter!
         return p_queue
-
+#100 percent!
     # Builds a Huffman tree based on a priority queue using the Huffman Algorithm.
     # Dequeue 2 items at a time from the pqueue, put them under a new node, then enqueue the new node.
     # Repeat until you have only 1 node. 
@@ -90,13 +90,13 @@ class HuffmanCoding:
         while(pqueue.size()>1):
             dequeue1:HuffmanNode=pqueue.dequeue()
             dequeue2:HuffmanNode=pqueue.dequeue()
-            h_node:HuffmanNode=HuffmanNode(None, 0) #every new node we create will have none as the string value for HuffmanNode
+            h_node:HuffmanNode=HuffmanNode(None, 0) #every new node we create will have None as the string value for HuffmanNode
             h_node.weight=dequeue1.weight+dequeue2.weight
             h_node.left=dequeue1
             h_node.right=dequeue2
             pqueue.enqueue(h_node.weight, h_node)
         
-        return h_node
+        return pqueue.peek()
 
     # Traverses the Huffman tree to find the binary codes for each character and returns
     # a dictionary of codes for each character
