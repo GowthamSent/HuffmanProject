@@ -20,7 +20,7 @@ class HuffmanCoding:
             answer_code+=codes[char]
         
         print("encoding: ")
-        print(HuffmanCodin._get_letter_freq(str))
+        print(HuffmanCoding._get_letter_freq(str))
         print()
         return(answer_node, answer_code)
     
