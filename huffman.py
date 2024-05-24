@@ -13,6 +13,7 @@ class HuffmanCoding:
     # object state. 
     @staticmethod
     def encode(string)->Tuple[HuffmanNode, str]:
+        print()
         # string=HuffmanCoding._format_string(string)
         answer_node=HuffmanCoding._generate_huffman_tree(HuffmanCoding._generate_priority_queue(string))
         codes=HuffmanCoding._get_char_codes(answer_node)
@@ -36,6 +37,7 @@ class HuffmanCoding:
     # Takes the huffman tree root and the encoded string and decodes the message
     @staticmethod
     def decode(huffman_tree:HuffmanNode, encoding:str):
+        print()
         encode_original = encoding
         code_dict=HuffmanCoding._get_char_codes(huffman_tree)
         print("decoding: ")
