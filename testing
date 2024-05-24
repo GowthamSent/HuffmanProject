@@ -24,7 +24,7 @@ for pq_item in pq.heap[1:]:
 pq_tree=HuffmanCoding._generate_huffman_tree(pq)
 print(HuffmanCoding._get_char_codes(pq_tree))
 print(HuffmanCoding.encode("Many of the truths that we cling to depend on our viewpoint."))
-print(HuffmanCoding.decode(pq_tree, "010010100001100010011001110100110000110101111100011101011011001101011000100001101011000001100101111111001001011001111101111000100000011111000110101111101001111110011010001110110000111010110101010010001111011111110111101001110110111100011100100"))
+print(HuffmanCoding.decode(pq_tree, ""))
 
 print()
 
