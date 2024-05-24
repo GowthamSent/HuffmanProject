@@ -35,6 +35,7 @@ class HuffmanCoding:
     # Takes the huffman tree root and the encoded string and decodes the message
     @staticmethod
     def decode(huffman_tree:HuffmanNode, encoding:str):
+        encode_original = encoding
         code_dict=HuffmanCoding._get_char_codes(huffman_tree)
         print("decoding: ")
         print(code_dict)
@@ -63,7 +64,7 @@ class HuffmanCoding:
             answer_string+=HuffmanCoding.get_key_of_val(code, code_dict)
             encoding=encoding[cut_index:]
         
-        print(f"{encoding}- {answer_string}")
+        print(f"{encode_original}- {answer_string}")
         return answer_string            
 
 
