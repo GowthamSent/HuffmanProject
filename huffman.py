@@ -62,7 +62,8 @@ class HuffmanCoding:
             # print("code: "+code+"; cut_index: "+str(cut_index)+"; new encoding: "+encoding[cut_index:])
             answer_string+=HuffmanCoding.get_key_of_val(code, code_dict)
             encoding=encoding[cut_index:]
-            
+        
+        print(f"{encoding}- {answer_string}")
         return answer_string            
 
 
