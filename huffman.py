@@ -21,6 +21,7 @@ class HuffmanCoding:
             answer_code+=codes[char]
         
         print("encoding: ")
+        print(f"to be encoded- {string}")
         print(HuffmanCoding._get_letter_freq(string))
         print()
         return(answer_node, answer_code)
