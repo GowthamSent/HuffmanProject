@@ -19,6 +19,9 @@ class HuffmanCoding:
         for char in string:
             answer_code+=codes[char]
         
+        print("encoding: ")
+        print(HuffmanCodin._get_letter_freq(str))
+        print()
         return(answer_node, answer_code)
     
     @staticmethod
@@ -32,6 +35,9 @@ class HuffmanCoding:
     @staticmethod
     def decode(huffman_tree:HuffmanNode, encoding:str):
         code_dict=HuffmanCoding._get_char_codes(huffman_tree)
+        print("decoding: ")
+        print(code_dict)
+        print()
         answer_string=""
         while len(encoding)>0:
             cut_index=0
@@ -80,6 +86,15 @@ class HuffmanCoding:
         for letter in letter_freq.keys():
             p_queue.enqueue(letter_freq[letter], HuffmanNode(letter, letter_freq[letter])) #here- the value for every Huffman node is the letter!
         return p_queue
+
+    def _get_letter_freq(input):
+        l_f=dict()
+        for character in input:
+            if character not in l_f.keys():
+                l_f[character]=1
+            else:
+                l_f[character]+=1
+        return l_f
 #100 percent!
     # Builds a Huffman tree based on a priority queue using the Huffman Algorithm.
     # Dequeue 2 items at a time from the pqueue, put them under a new node, then enqueue the new node.
