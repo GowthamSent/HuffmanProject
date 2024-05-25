@@ -31,7 +31,7 @@ class HuffmanCoding:
     @staticmethod
     def get_key_of_val(value, diction, word)->str:
         for k in diction.keys():
-            if diction[k]==value and value in word:
+            if diction[k]==value and k in word:
                 return k
 
     
