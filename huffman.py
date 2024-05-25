@@ -131,34 +131,18 @@ class HuffmanCoding:
     # Tip: Don't forget to convert your 0s and 1s to strings to concatenate them!
     @staticmethod
     def _get_char_codes(huffman_tree_root:HuffmanNode, word:str="", codes_dictionary:dict=dict())->Dict:
-
-        # if huffman_tree_root is None:
-        #     return
-
-        # if huffman_tree_root.left is not None:
-        #     left=word+"0"       
-        #     HuffmanCoding._get_char_codes(huffman_tree_root.left, left, codes_dictionary)
-        #     if huffman_tree_root.left.value is not None:
-        #         codes_dictionary[huffman_tree_root.left.value]=left
-
-        # if huffman_tree_root.right is not None:
-        #     right=word+"1"
-        #     HuffmanCoding._get_char_codes(huffman_tree_root.right, right, codes_dictionary)
-        #     if huffman_tree_root.right.value is not None:
-        #         codes_dictionary[huffman_tree_root.right.value]=right
-                
-
-        # return codes_dictionary
-    
-        codes_dictionary = {}
-        def traverse(node: "HuffmanNode", current_code: str):
-            if node is None:
+        codes = {}
+        def t_tree(node, code):
+            if not node:
                 return
             if node.value is not None:
-                codes_dictionary[node.value] = current_code
-            traverse(node.left, current_code + "0")
-            traverse(node.right, current_code + "1")
-        traverse(huffman_tree_root, "")
-        return codes_dictionary
+                codes[node.value] = code
+            left_code=code+"0"
+            right_code=code+"1"
+            t_tree(node.left, left_code)
+            t_tree(node.right, right_code)
+        t_tree(huffman_tree_root, "")
+        return codes
+
     
 
