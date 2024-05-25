@@ -31,7 +31,7 @@ class HuffmanCoding:
     @staticmethod
     def get_key_of_val(value, diction, word)->str:
         for k in diction.keys():
-            if diction[k]==value and k in word:
+            if diction[k]==value:
                 return k
 
     
@@ -132,23 +132,33 @@ class HuffmanCoding:
     @staticmethod
     def _get_char_codes(huffman_tree_root:HuffmanNode, word:str="", codes_dictionary:dict=dict())->Dict:
 
-        if huffman_tree_root is None:
-            return
+        # if huffman_tree_root is None:
+        #     return
 
-        if huffman_tree_root.left is not None:
-            left=word+"0"       
-            HuffmanCoding._get_char_codes(huffman_tree_root.left, left, codes_dictionary)
-            if huffman_tree_root.left.value is not None:
-                codes_dictionary[huffman_tree_root.left.value]=left
+        # if huffman_tree_root.left is not None:
+        #     left=word+"0"       
+        #     HuffmanCoding._get_char_codes(huffman_tree_root.left, left, codes_dictionary)
+        #     if huffman_tree_root.left.value is not None:
+        #         codes_dictionary[huffman_tree_root.left.value]=left
 
-        if huffman_tree_root.right is not None:
-            right=word+"1"
-            HuffmanCoding._get_char_codes(huffman_tree_root.right, right, codes_dictionary)
-            if huffman_tree_root.right.value is not None:
-                codes_dictionary[huffman_tree_root.right.value]=right
+        # if huffman_tree_root.right is not None:
+        #     right=word+"1"
+        #     HuffmanCoding._get_char_codes(huffman_tree_root.right, right, codes_dictionary)
+        #     if huffman_tree_root.right.value is not None:
+        #         codes_dictionary[huffman_tree_root.right.value]=right
                 
 
-        return codes_dictionary
+        # return codes_dictionary
     
+        codes_dictionary = {}
+        def traverse(node: "HuffmanNode", current_code: str):
+            if node is None:
+                return
+            if node.value is not None:
+                codes_dictionary[node.value] = current_code
+            traverse(node.left, current_code + "0")
+            traverse(node.right, current_code + "1")
+        traverse(huffman_tree_root, "")
+        return codes_dictionary
     
 
