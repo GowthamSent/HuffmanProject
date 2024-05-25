@@ -29,9 +29,9 @@ class HuffmanCoding:
         return(answer_node, answer_code)
     
     @staticmethod
-    def get_key_of_val(value, diction)->str:
+    def get_key_of_val(value, diction, word)->str:
         for k in diction.keys():
-            if diction[k]==value:
+            if diction[k]==value and value in word:
                 return k
 
     
@@ -65,7 +65,7 @@ class HuffmanCoding:
             
             code=encoding[0:cut_index]
             # print("code: "+code+"; cut_index: "+str(cut_index)+"; new encoding: "+encoding[cut_index:])
-            answer_string+=HuffmanCoding.get_key_of_val(code, code_dict)
+            answer_string+=HuffmanCoding.get_key_of_val(code, code_dict, encode_original)
             encoding=encoding[cut_index:]
         
         print(f"{encode_original}- {answer_string}")
